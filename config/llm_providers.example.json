@@ -1,0 +1,61 @@
+{
+  "default_provider": "deepseek",
+  "providers": {
+    "kimi-code": {
+      "name": "Kimi Code (Desktop)",
+      "base_url": "https://agent-gw.kimi.com/coding/v1/chat/completions",
+      "model": "k2d8-preview",
+      "temperature": 1,
+      "key_file": "<your-kimi-key-file-path>",
+      "key_json_path": "keys.1.apiKey",
+      "extra_headers": {
+        "User-Agent": "Desktop Kimi Work",
+        "R-Timezone": "Asia/Shanghai",
+        "X-Msh-Version": "<version>"
+      },
+      "note": "Kimi 桌面端 kimi-code 密钥，从本地 key 文件读取。复制本文件为 llm_providers.json 后填写 key_file 路径"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "base_url": "https://api.deepseek.com/v1/chat/completions",
+      "model": "deepseek-chat",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "note": "费用低，推理强，适合规则问答"
+    },
+    "zhipu": {
+      "name": "智谱 GLM",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+      "model": "glm-4-flash",
+      "api_key_env": "ZHIPU_API_KEY",
+      "note": "GLM-4-Flash 免费，适合高频调用"
+    },
+    "siliconflow": {
+      "name": "硅基流动 SiliconFlow",
+      "base_url": "https://api.siliconflow.cn/v1/chat/completions",
+      "model": "deepseek-ai/DeepSeek-V3",
+      "api_key_env": "SILICONFLOW_API_KEY",
+      "note": "聚合多家模型，用同一密钥切换"
+    },
+    "openai": {
+      "name": "OpenAI",
+      "base_url": "https://api.openai.com/v1/chat/completions",
+      "model": "gpt-4o-mini",
+      "api_key_env": "OPENAI_API_KEY",
+      "note": "海外服务，需网络可达"
+    },
+    "moonshot": {
+      "name": "Moonshot Kimi",
+      "base_url": "https://api.moonshot.cn/v1/chat/completions",
+      "model": "moonshot-v1-8k",
+      "api_key_env": "MOONSHOT_API_KEY",
+      "note": "长上下文，适合大段规则文本"
+    },
+    "qwen": {
+      "name": "通义千问",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+      "model": "qwen-plus",
+      "api_key_env": "QWEN_API_KEY",
+      "note": "阿里云百炼兼容模式"
+    }
+  }
+}

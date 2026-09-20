@@ -1,0 +1,25 @@
+# RAG 系统依赖清单
+
+# === Lua 依赖（运行时） ===
+# Lua 5.3+（已安装：5.4.8）
+# 以下为可选 C 扩展，缺失时 http.lua 自动回退到 curl：
+#   luasocket   - HTTP 客户端（可选，回退 curl）
+#   luasec      - HTTPS 支持（可选，回退 curl）
+#   lsqlite3    - SQLite 存储（可选，使用 JSON 文件）
+# luarocks 安装（如需）：
+#   luarocks config variables.LUA "lua.exe路径"
+#   luarocks config variables.CC "gcc"
+#   luarocks install luasocket
+#   luarocks install luasec
+# 注：当前环境 GCC 15 + MinGW 有 ABI 冲突，C 扩展编译失败，
+#     http.lua 的 curl 回退机制完全可用，不影响功能。
+
+# === Python 依赖（仅步骤4向量生成，一次性使用） ===
+# 使用 Anaconda Python: D:\env\anaconda3\python.exe
+# 环境: torch 2.14.0+cpu → 待升级为 CUDA 版（RTX 4060 / CUDA 12.8）
+
+torch>=2.2.0
+numpy>=1.24.0
+transformers>=4.40.0
+sentence-transformers>=2.7.0
+FlagEmbedding>=1.2.0

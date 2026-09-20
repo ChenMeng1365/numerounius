@@ -39,3 +39,14 @@ luac.out
 *.x86_64
 *.hex
 
+# Local card data (downloaded from ygocdb.com, regenerate via cards.lua)
+data/
+
+# Agent working directory
+.temp/
+
+# LLM provider config (contains API key paths, copy from .example.json)
+config/*.json
+!config/llm_providers.example.json
+
+

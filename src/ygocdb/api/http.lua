@@ -74,10 +74,10 @@ end
 -- ==================== curl 后端 ====================
 
 local function request_curl(method, url, body, headers)
-    -- 构造 curl 命令
+    -- 構建 curl 命令
     local cmd_parts = { 'curl -s -X', method }
-    -- 避免特殊字符，用 -D 捕获 header + body
-    table.insert(cmd_parts, '-D -')
+    -- 用 -w 附加 HTTP 状态码，避免解析 header 的编码问题
+    table.insert(cmd_parts, '-w "__HTTP_CODE__%{http_code}"')
 
     if headers then
         for k, v in pairs(headers) do
@@ -88,7 +88,7 @@ local function request_curl(method, url, body, headers)
     local tmp
     if body then
         table.insert(cmd_parts, '-H "Content-Type: application/json"')
-        -- 写临时文件避免 shell 转义问题
+        -- 寫臨時文件避免 shell 轉義問題
         tmp = os.tmpname()
         local f = io.open(tmp, "wb")
         if not f then return nil, "cannot write temp file" end
@@ -110,13 +110,15 @@ local function request_curl(method, url, body, headers)
         os.remove(tmp)
     end
 
-    -- 分离 header 和 body
-    local header_end = raw:find("\r\n\r\n") or raw:find("\n\n")
-    if not header_end then
-        return raw, nil, 200
+    -- 提取 HTTP 状态码（-w 输出的标记）
+    local code_marker = raw:find("__HTTP_CODE__", 1, true)
+    if code_marker then
+        local code_str = raw:sub(code_marker + #"__HTTP_CODE__"):match("%d+")
+        local resp_body = raw:sub(1, code_marker - 1)
+        return resp_body, nil, tonumber(code_str or "0")
     end
-    local resp_body = raw:sub(header_end + 2):gsub("^\r\n", "")
-    return resp_body, nil, 200
+
+    return raw, nil, 200
 end
 
 -- ==================== 统一请求接口 ====================
@@ -130,7 +132,13 @@ end
     @return data(string), error(string|nil), status(number|nil)
 --]]
 function http.request(method, path, body, headers)
-    local url = BASE_URL .. path
+    -- 兼容完整 URL（如外部 LLM API）：path 以 http(s):// 开头时直接使用
+    local url
+    if path and (path:sub(1, 7) == "http://" or path:sub(1, 8) == "https://") then
+        url = path
+    else
+        url = BASE_URL .. (path or "")
+    end
 
     -- 优先使用 LuaSocket
     local data, err, status = request_socket(method, url, body, headers)

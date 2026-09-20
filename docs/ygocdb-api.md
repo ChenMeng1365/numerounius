@@ -1,14 +1,6 @@
 
 # 百鸽 (ygocdb.com) API 接口说明文档
 
-> 游戏王卡片查询工具 · 开发者参考
->
-> API 版本：v0（不稳定，字段可能随时变更）
->
-> 基础 URL：`https://ygocdb.com/`
->
-> Lua SDK 路径：`src/ygocdb/api/`
-
 ---
 
 ## 目录
